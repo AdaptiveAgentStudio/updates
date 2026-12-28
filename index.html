@@ -5,22 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="application-name" content="Sideral Bridge Download">
-  <title>Scarica Sideral Bridge</title>
+  <meta name="application-name" content="Sideral Focus Download">
+  <title>Scarica Sideral Focus</title>
   <style>
     :root { color-scheme: dark; font: 100%/1.5 Inter, system-ui, sans-serif; }
     body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid;
            place-items: center; background: #0c1424; color: #f5f8fc; }
-    main { padding: 1rem; text-align: center; }
+    main { padding: 2rem; text-align:center; max-width:32rem }
+    header{letter-spacing:.18em;color:#82dfcd;font-size:.8rem;font-weight:650}
+    h1 {font-size:clamp(2rem,7vw,3rem);margin:.5rem 0 0;letter-spacing:-.04em}
+    p {color:#b9c9de;margin:.4rem 0 1.8rem;line-height:1.55}
+    small {display:block;margin:1.2rem auto;font-size:.92rem;color:#c9d6e7;max-width:28rem}
     a { display: inline-block; border-radius: .6rem; padding: .9rem 1.4rem;
         color: #0d2036; background: #a6d8ff; font-weight: 650; text-decoration: none; }
     a:hover { background: #c4e5ff; }
     a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
   </style>
-  <noscript><meta http-equiv="refresh" content="0;url=https://github.com/AdaptiveAgentStudio/updates/releases/download/v4.3.10/Adaptive_Agent_Studio_Setup_4.3.10.exe"></noscript>
+  <noscript><meta http-equiv="refresh" content="0;url=https://github.com/AdaptiveAgentStudio/updates/releases/download/v5.0.0/Sideral_Focus_Setup_5.0.0.exe"></noscript>
 </head>
 <body>
-  <main><a id="installer" href="https://github.com/AdaptiveAgentStudio/updates/releases/download/v4.3.10/Adaptive_Agent_Studio_Setup_4.3.10.exe">Scarica Sideral Bridge per Windows (.exe)</a></main>
+  <main><header>ANONYMOUS &nbsp; / &nbsp; N.I.N.A.</header><h1>Sideral Focus</h1><p>Autofocus della camera di ripresa, curve e storico.<br>Per N.I.N.A. 3.2 x64 su Windows.</p><a id="installer" href="https://github.com/AdaptiveAgentStudio/updates/releases/download/v5.0.0/Sideral_Focus_Setup_5.0.0.exe">Scarica Sideral Focus per Windows (.exe)</a><small>Il download dovrebbe partire automaticamente. Se usi ancora il pacchetto combinato 4.x, aggiorna prima Sideral Bridge Beta alla 0.2.0 e riavvia N.I.N.A.</small></main>
   <script>
     const link = document.getElementById("installer");
     let clicked = false;
@@ -36,9 +40,9 @@
         const release = await response.json();
         const tag = release.tag_name;
         const bot = "adaptiveagentstudio-releases[bot]";
-        if (/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(tag) && !release.draft && !release.prerelease &&
+        if (/^v5\.[0-9]+\.[0-9]+$/.test(tag) && !release.draft && !release.prerelease &&
             release.author?.login === bot) {
-          const name = "Adaptive_Agent_Studio_Setup_" + tag.slice(1) + ".exe";
+          const name = "Sideral_Focus_Setup_" + tag.slice(1) + ".exe";
           const url = "https://github.com/AdaptiveAgentStudio/updates/releases/download/" + tag + "/" + name;
           if (release.assets.some(a => a.name === name && a.state === "uploaded" &&
               a.browser_download_url === url && a.uploader?.login === bot)) link.href = url;
